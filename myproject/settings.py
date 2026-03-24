@@ -11,6 +11,7 @@ SECRET_KEY = 'django-insecure-51l&o0!4=)i8)kz8t0f&^br2xc8_rbf$&_(_q$h)dk9@bmo@pl
 DEBUG = True
 
 ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']  # later restrict this
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -63,6 +64,7 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
     {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
+   
 ]
 
 LANGUAGE_CODE = 'en-us'
