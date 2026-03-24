@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memoria — Enter</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cinzel:wght@400;600;700&family=Lato:wght@100;300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e8cc80;
+  --cream: #f5f0e8;
+  --dark: #080706;
+  --text: #d4c5a9;
+  --text-dim: rgba(212,197,169,0.45);
+}
+html, body { height: 100%; width: 100%; background: var(--dark); overflow: hidden; }
+body { font-family: 'Lato', sans-serif; font-weight: 300; color: var(--text); display: flex; align-items: stretch; }
+
+/* Film grain */
+body::after {
+  content: ''; position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  opacity: 0.28; pointer-events: none; z-index: 9999;
+  animation: grain 0.7s steps(1) infinite;
+}
+@keyframes grain {
+  0%{transform:translate(0,0)} 25%{transform:translate(-1%,-1%)} 50%{transform:translate(1%,1%)} 75%{transform:translate(-1%,1%)}
+}
+
+/* ── LEFT POSTER ── */
+.poster {
+  flex: 1; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(155deg, #0e0b07 0%, #060504 55%, #0c0907 100%);
+}
+.poster-glow {
+  position: absolute; width: 650px; height: 650px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 65%);
+  animation: glowPulse 7s ease-in-out infinite alternate;
+}
+@keyframes glowPulse { from{transform:scale(0.88);opacity:0.6} to{transform:scale(1.18);opacity:1} }
+.poster-grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+.corner { position: absolute; width: 38px; height: 38px; border-color: rgba(201,168,76,0.3); border-style: solid; }
+.corner.tl { top:26px; left:26px; border-width:1px 0 0 1px; }
+.corner.tr { top:26px; right:26px; border-width:1px 1px 0 0; }
+.corner.bl { bottom:26px; left:26px; border-width:0 0 1px 1px; }
+.corner.br { bottom:26px; right:26px; border-width:0 1px 1px 0; }
+
+/* Floating ghost frames */
+.frame-float {
+  position: absolute; border: 1px solid rgba(201,168,76,0.1);
+  background: rgba(201,168,76,0.02);
+  animation: floatFrame linear infinite;
+}
+.frame-float:nth-child(1){width:88px;height:58px;top:13%;left:9%;animation-duration:19s;}
+.frame-float:nth-child(2){width:58px;height:78px;top:20%;right:11%;animation-duration:23s;animation-delay:-9s;}
+.frame-float:nth-child(3){width:72px;height:48px;bottom:26%;left:13%;animation-duration:21s;animation-delay:-5s;}
+.frame-float:nth-child(4){width:48px;height:68px;bottom:16%;right:9%;animation-duration:26s;animation-delay:-13s;}
+@keyframes floatFrame {
+  0%  {transform:translate(0,0) rotate(0deg);opacity:.35}
+  25% {transform:translate(7px,-11px) rotate(1.2deg);opacity:.6}
+  50% {transform:translate(0,-18px) rotate(0deg);opacity:.35}
+  75% {transform:translate(-7px,-11px) rotate(-1.2deg);opacity:.6}
+  100%{transform:translate(0,0) rotate(0deg);opacity:.35}
+}
+
+.poster-content { position: relative; z-index: 2; text-align: center; animation: fadeUp 1.4s cubic-bezier(0.16,1,0.3,1) both; }
+.monogram {
+  width: 96px; height: 96px; border: 1px solid rgba(201,168,76,0.38); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 26px; position: relative;
+}
+.monogram::before {
+  content: ''; position: absolute; inset: 8px;
+  border: 1px solid rgba(201,168,76,0.12); border-radius: 50%;
+}
+.monogram-letter { font-family: 'Cinzel', serif; font-size: 40px; font-weight: 700; color: var(--gold); line-height: 1; }
+.poster-title { font-family: 'Cinzel', serif; font-size: clamp(26px,3.2vw,50px); font-weight: 700; letter-spacing: 13px; color: var(--gold); }
+.poster-tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(13px,1.3vw,19px); color: var(--text-dim); letter-spacing: 4px; margin-top: 10px; }
+
+/* Horizontal scan line accent */
+.scan-line {
+  position: absolute; left: 10%; right: 10%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.25), transparent);
+  animation: scanMove 8s ease-in-out infinite alternate;
+}
+@keyframes scanMove { from{top:30%} to{top:70%} }
+
+.poster-footer {
+  position: absolute; bottom: 28px; left: 0; right: 0; text-align: center;
+  font-family: 'Cinzel', serif; font-size: 8px; letter-spacing: 5px; color: rgba(201,168,76,0.2);
+}
+
+/* ── RIGHT AUTH PANEL ── */
+.auth-panel {
+  width: 420px; flex-shrink: 0;
+  background: rgba(5,4,3,0.97);
+  border-left: 1px solid rgba(201,168,76,0.1);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 50px 42px; position: relative; overflow-y: auto;
+  animation: slideIn 1s 0.35s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes slideIn { from{opacity:0;transform:translateX(36px)} to{opacity:1;transform:translateX(0)} }
+.auth-panel::before {
+  content: ''; position: absolute; top: 0; left: 15%; right: 15%;
+  height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* Tabs */
+.tab-row { display: flex; margin-bottom: 34px; border-bottom: 1px solid rgba(201,168,76,0.12); }
+.tab-btn {
+  flex: 1; background: transparent; border: none;
+  padding: 9px 0 13px; font-family: 'Cinzel', serif; font-size: 10px;
+  letter-spacing: 4px; text-transform: uppercase; color: var(--text-dim);
+  cursor: pointer; position: relative; transition: color 0.3s;
+}
+.tab-btn::after {
+  content: ''; position: absolute; bottom: -1px; left: 0; right: 0;
+  height: 1px; background: var(--gold);
+  transform: scaleX(0); transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+}
+.tab-btn.active { color: var(--gold); }
+.tab-btn.active::after { transform: scaleX(1); }
+
+/* Form panels */
+.form-panel { display: none; }
+.form-panel.active { display: block; animation: fadeUp 0.4s ease both; }
+
+.panel-head { margin-bottom: 26px; }
+.panel-head h2 { font-family: 'Cinzel', serif; font-size: 18px; font-weight: 600; letter-spacing: 4px; color: var(--cream); margin-bottom: 7px; }
+.panel-head p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; color: var(--text-dim); letter-spacing: 1px; }
+
+/* Fields */
+.field { margin-bottom: 17px; }
+.field label { display: block; font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 3px; color: rgba(201,168,76,0.6); text-transform: uppercase; margin-bottom: 7px; }
+.field input {
+  width: 100%; background: rgba(255,255,255,0.02);
+  border: none; border-bottom: 1px solid rgba(201,168,76,0.2);
+  color: var(--cream); font-family: 'Lato', sans-serif;
+  font-size: 14px; font-weight: 300; padding: 10px 4px;
+  outline: none; letter-spacing: 0.5px; transition: border-color 0.3s, background 0.3s;
+}
+.field input:focus { border-bottom-color: var(--gold); background: rgba(201,168,76,0.025); }
+.field input::placeholder { color: rgba(212,197,169,0.18); }
+.field-help { font-size: 10px; color: rgba(212,197,169,0.22); margin-top: 5px; line-height: 1.5; }
+.field-error { font-size: 11px; color: #df8080; margin-top: 5px; }
+
+/* Password strength */
+.strength-bar { height: 2px; background: rgba(255,255,255,0.04); margin-top: 6px; position: relative; overflow: hidden; }
+.strength-fill { position: absolute; inset-block: 0; left: 0; width: 0%; transition: width 0.4s, background 0.4s; }
+
+/* Submit */
+.btn-submit {
+  width: 100%; padding: 13px; margin-top: 8px;
+  background: transparent; border: 1px solid var(--gold);
+  color: var(--gold); font-family: 'Cinzel', serif;
+  font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
+  cursor: pointer; position: relative; overflow: hidden; transition: color 0.35s;
+}
+.btn-submit::before {
+  content: ''; position: absolute; inset: 0; background: var(--gold);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); z-index: 0;
+}
+.btn-submit span { position: relative; z-index: 1; }
+.btn-submit:hover { color: var(--dark); }
+.btn-submit:hover::before { transform: scaleX(1); }
+
+/* Alerts */
+.alerts { margin-bottom: 18px; }
+.alert { padding: 9px 13px; font-size: 12px; margin-bottom: 7px; border-left: 2px solid; }
+.alert-error { background: rgba(170,50,50,0.08); border-color: rgba(200,80,80,0.45); color: #df9090; }
+
+/* Switch link */
+.switch-link { text-align: center; margin-top: 18px; font-size: 12px; color: var(--text-dim); }
+.switch-link button {
+  background: none; border: none; color: var(--gold);
+  font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 3px;
+  text-transform: uppercase; cursor: pointer; margin-left: 5px; transition: opacity 0.3s;
+}
+.switch-link button:hover { opacity: 0.65; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+@media (max-width: 680px) {
+  body { flex-direction: column; overflow: auto; }
+  .poster { min-height: 200px; flex: none; }
+  .poster-grid, .frame-float, .scan-line { display: none; }
+  .auth-panel { width: 100%; padding: 36px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- LEFT: poster -->
+<div class="poster">
+  <div class="poster-glow"></div>
+  <div class="poster-grid"></div>
+  <div class="frame-float"></div>
+  <div class="frame-float"></div>
+  <div class="frame-float"></div>
+  <div class="frame-float"></div>
+  <div class="scan-line"></div>
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+  <div class="poster-content">
+    <div class="monogram"><div class="monogram-letter">M</div></div>
+    <div class="poster-title">Memoria</div>
+    <div class="poster-tagline">a cinematic journey through memories</div>
+  </div>
+  <div class="poster-footer">Your stories &nbsp;·&nbsp; Your soundtrack &nbsp;·&nbsp; Your world</div>
+</div>
+
+<!-- RIGHT: auth -->
+<div class="auth-panel">
+
+  <div class="tab-row">
+    <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">Sign In</button>
+    <button class="tab-btn" id="tab-register" onclick="switchTab('register')">Sign Up</button>
+  </div>
+
+  {% if messages %}
+  <div class="alerts">
+    {% for m in messages %}<div class="alert alert-error">{{ m }}</div>{% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- LOGIN -->
+  <div class="form-panel active" id="panel-login">
+    <div class="panel-head">
+      <h2>Welcome Back</h2>
+      <p>Sign in to continue your journey</p>
+    </div>
+    <form method="post" action="{% url 'login' %}">
+      {% csrf_token %}
+      <div class="field">
+        <label for="l-user">Username</label>
+        <input type="text" id="l-user" name="username" placeholder="your username" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="l-pass">Password</label>
+        <input type="password" id="l-pass" name="password" placeholder="••••••••" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn-submit"><span>Enter the Album</span></button>
+    </form>
+    <div class="switch-link">New here? <button onclick="switchTab('register')">Create an account</button></div>
+  </div>
+
+  <!-- REGISTER -->
+  <div class="form-panel" id="panel-register">
+    <div class="panel-head">
+      <h2>Begin Your Story</h2>
+      <p>Create an account to start your album</p>
+    </div>
+    <form method="post" action="{% url 'register' %}">
+      {% csrf_token %}
+      <div class="field">
+        <label for="r-user">Username</label>
+        <input type="text" id="r-user" name="username" placeholder="choose a username" autocomplete="username" required
+          {% if reg_form %}value="{{ reg_form.username.value|default:'' }}"{% endif %}>
+        {% if reg_form %}{% for e in reg_form.username.errors %}<div class="field-error">{{ e }}</div>{% endfor %}{% endif %}
+      </div>
+      <div class="field">
+        <label for="r-pass1">Password</label>
+        <input type="password" id="r-pass1" name="password1" placeholder="create a password"
+               autocomplete="new-password" required oninput="checkStrength(this.value)">
+        <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+        <div class="field-help">Min 8 characters. Mix letters, numbers &amp; symbols.</div>
+        {% if reg_form %}{% for e in reg_form.password1.errors %}<div class="field-error">{{ e }}</div>{% endfor %}{% endif %}
+      </div>
+      <div class="field">
+        <label for="r-pass2">Confirm Password</label>
+        <input type="password" id="r-pass2" name="password2" placeholder="repeat your password" autocomplete="new-password" required>
+        {% if reg_form %}{% for e in reg_form.password2.errors %}<div class="field-error">{{ e }}</div>{% endfor %}{% endif %}
+      </div>
+      <button type="submit" class="btn-submit"><span>Create Account</span></button>
+    </form>
+    <div class="switch-link">Already have an account? <button onclick="switchTab('login')">Sign in</button></div>
+  </div>
+
+</div>
+
+<script>
+function switchTab(tab) {
+  ['login','register'].forEach(t => {
+    document.getElementById('panel-' + t).classList.toggle('active', t === tab);
+    document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+  });
+}
+
+// If register errors returned, auto-open register tab
+{% if reg_form and reg_form.errors %}switchTab('register');{% endif %}
+
+function checkStrength(val) {
+  let score = 0;
+  if (val.length >= 8)  score++;
+  if (val.length >= 12) score++;
+  if (/[A-Z]/.test(val)) score++;
+  if (/[0-9]/.test(val)) score++;
+  if (/[^A-Za-z0-9]/.test(val)) score++;
+  const colors = ['#e05050','#e08050','#c9a84c','#80c050','#50d080'];
+  const fill = document.getElementById('strength-fill');
+  fill.style.width = ((score/5)*100) + '%';
+  fill.style.background = colors[Math.max(0,score-1)];
+}
+</script>
+</body>
+</html>
